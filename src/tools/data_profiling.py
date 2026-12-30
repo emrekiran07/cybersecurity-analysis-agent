@@ -1,7 +1,11 @@
 import pandas as pd
 
+from src.utils.validation import validate_dataframe
+
 def profile_dataset(df: pd.DataFrame) -> dict:
     """Generate a structured overview of the dataset"""
+
+    validate_dataframe(df)
 
     row_count = df.shape[0]
     column_count = df.shape[1]
