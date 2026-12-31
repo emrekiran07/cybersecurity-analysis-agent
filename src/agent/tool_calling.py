@@ -2,24 +2,17 @@ from langchain.messages import HumanMessage, ToolMessage
 
 from src.agent.llm import get_llm
 
-from src.agent.agent_tools import (
-    get_dataset_profile,
-    get_missing_values,
-    get_duplicates,
-    get_label_conflicts
-)
+from src.agent.agent_tools import build_tools
+from src.tools.data_loader import load_dataset
 
 
 if __name__ == "__main__":
 
     llm = get_llm()
 
-    tools = [
-    get_dataset_profile,
-    get_missing_values,
-    get_duplicates,
-    get_label_conflicts
-    ]
+    df = load_dataset()
+
+    tools = build_tools(df)
 
     tools_by_name = {
         tool.name: tool for tool in tools
